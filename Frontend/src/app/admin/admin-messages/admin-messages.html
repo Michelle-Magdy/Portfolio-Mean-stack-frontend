@@ -1,0 +1,60 @@
+<h2 class="text-center py-5">Messages</h2>
+
+<div class="container mb-4">
+  <div class="row">
+    <div
+      class="col-md-3 d-flex flex-column align-items-center justify-content-start gap-2"
+    >
+      <!-- Display selected message title -->
+      @if(selectedMessage) {
+      <div class="alert alert-info w-100 text-center">
+        <strong>Selected:</strong> {{ selectedMessage.name }}
+      </div>
+      }
+
+      <ul class="list-group w-100">
+        @for(message of messages; track message._id) {
+        <app-message-item
+          [message]="message"
+          [isActive]="isMessageActive(message._id)"
+          (messageSelected)="onMessageSelected($event)"
+          (messageDeleted)="onMessageDeleted($event)"
+        >
+        </app-message-item>
+        }
+      </ul>
+    </div>
+    <div class="col-md-9 my-5 align-self-start m-auto">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <h3 class="text-center">Message Details</h3>
+            @if(selectedMessage) {
+            <div class="card my-3 bg-light">
+              <div class="card-body">
+                <h5 class="card-title blue-line">
+                  Name: {{ selectedMessage.name }}
+                </h5>
+                <p class="card-text">Subject: {{ selectedMessage.subject }}</p>
+                <p class="card-text">Email: {{ selectedMessage.email }}</p>
+                <hr />
+                <div class="msg-body">{{ selectedMessage.message }}</div>
+              </div>
+            </div>
+            <div [class.active]="isDeleted" class="alert alert-danger my-3">
+              Message :{{ selectedMessage?.name }} Deleted successfully
+            </div>
+            <div [class.active]="isSaved" class="alert alert-success my-3">
+              Message :{{ selectedMessage?.name }} Saved successfully
+            </div>
+            } @else {
+            <div class="container fst-italic fs-5 text-secondary text-center">
+              Select a message to view details.
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

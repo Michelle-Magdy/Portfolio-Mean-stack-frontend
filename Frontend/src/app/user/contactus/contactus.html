@@ -1,0 +1,149 @@
+<!-- Contact Section -->
+@if(user){
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="alert alert-success m-auto my-3" [class.active]="isSent">
+      Message sent successfully!
+    </div>
+    <div class="contact-content">
+      <div class="contact-info">
+        <h3>Let's Connect!</h3>
+        <p>
+          I'm always interested in hearing about new opportunities,
+          collaborating on projects, or just having a chat about technology.
+          Feel free to reach out!
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <p>{{ user.phone }}</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>{{ user.location }}</p>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a
+            [href]="user.socialLinks.linkedin"
+            class="social-link"
+            title="LinkedIn"
+          >
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a
+            [href]="user.socialLinks.github"
+            class="social-link"
+            title="GitHub"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+      </div>
+
+      <form
+        class="contact-form needs-validation"
+        novalidate
+        id="contactForm"
+        (ngSubmit)="onSubmit()"
+        [formGroup]="contactForm"
+      >
+        <h3>Send Me a Message</h3>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            required
+            [ngClass]="{
+              'is-invalid': isInvalid('name'),
+              'is-valid': isValid('name')
+            }"
+            class="form-control"
+          />
+          <div class="invalid-feedback">
+            {{ getError("name") }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            required
+            [ngClass]="{
+              'is-invalid': isInvalid('email'),
+              'is-valid': isValid('email')
+            }"
+          />
+          <div class="invalid-feedback">
+            {{ getError("email") }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            formControlName="subject"
+            required
+            class="form-control"
+            [ngClass]="{
+              'is-invalid': isInvalid('subject'),
+              'is-valid': isValid('subject')
+            }"
+          />
+          <div class="invalid-feedback">
+            {{ getError("subject") }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            formControlName="message"
+            class="form-control"
+            placeholder="Tell me about your project or just say hello!"
+            required
+            [ngClass]="{
+              'is-invalid': isInvalid('message'),
+              'is-valid': isValid('message')
+            }"
+          ></textarea>
+          <div class="invalid-feedback">
+            {{ getError("message") }}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+}

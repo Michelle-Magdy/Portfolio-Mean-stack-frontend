@@ -1,0 +1,57 @@
+<h2 class="text-center py-5">Projects</h2>
+
+<div class="container mb-4">
+  <div class="row">
+    <div
+      class="col-md-3 d-flex flex-column align-items-center justify-content-start gap-2"
+    >
+      <button class="btn btn-primary" (click)="addNewProject()">
+        Add New Project
+      </button>
+
+      <!-- Display selected project title -->
+      @if(selectedProject) {
+      <div class="alert alert-info w-100 text-center">
+        <strong>Selected:</strong> {{ selectedProject.title }}
+      </div>
+      }
+
+      <ul class="list-group w-100">
+        @for(project of projects; track project._id) {
+        <app-project-item
+          [project]="project"
+          [isActive]="isProjectActive(project._id)"
+          (projectSelected)="onProjectSelected($event)"
+          (projectDeleted)="onProjectDeleted($event)"
+        >
+        </app-project-item>
+        }
+      </ul>
+    </div>
+
+    <div class="col-md-9 my-5 align-self-start">
+      <div [class.active]="isSaved" class="alert alert-success my-3">
+        Project :{{ selectedProject?.title }} Saved successfully
+      </div>
+      @if(selectedProject && isFormVisible) {
+      <app-admin-projects-form
+        [project]="selectedProject"
+        (projectAdded)="onAddProject($event)"
+        (formClosed)="closeForm()"
+      >
+      </app-admin-projects-form>
+      }@else if(isFormVisible) {
+      <app-admin-projects-form
+        (projectAdded)="onAddProject($event)"
+        (formClosed)="closeForm()"
+      >
+      </app-admin-projects-form>
+      } @else {
+      <div class="text-center text-muted">
+        <h4>No project selected</h4>
+        <p>Select a project from the list to view/edit its details</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

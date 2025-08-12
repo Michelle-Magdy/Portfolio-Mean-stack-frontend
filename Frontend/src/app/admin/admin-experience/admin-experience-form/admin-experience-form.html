@@ -1,0 +1,129 @@
+<div class="skill-item bg-light shadow-sm">
+  <div class="container p-4 border rounded-3 shadow-sm">
+    <form
+      [formGroup]="experienceForm"
+      (ngSubmit)="onSave()"
+      class="needs-validation"
+      novalidate
+    >
+      <!-- Experience Name -->
+      <div class="form-group my-3">
+        <label for="title" class="form-label fw-semibold"
+          >Experience Name</label
+        >
+        <input
+          type="text"
+          id="title"
+          class="form-control"
+          placeholder="Enter project name"
+          formControlName="title"
+          [ngClass]="{
+            'is-invalid': isInvalid('title'),
+            'is-valid': isValid('title')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("title", "title") }}
+        </div>
+      </div>
+
+      <!-- Project Subtitle -->
+      <div class="form-group my-3">
+        <label for="icon" class="form-label fw-semibold"
+          >Project Subtitle</label
+        >
+        <input
+          type="text"
+          id="subtitle"
+          class="form-control"
+          placeholder="Enter project subtitle"
+          formControlName="subtitle"
+          [ngClass]="{
+            'is-invalid': isInvalid('subtitle'),
+            'is-valid': isValid('subtitle')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("subtitle", "subtitle") }}
+        </div>
+      </div>
+      <!-- Experience Description -->
+      <div class="form-group my-3">
+        <label for="description" class="form-label fw-semibold"
+          >Experience Description</label
+        >
+        <textarea
+          id="description"
+          class="form-control"
+          placeholder="Enter experience description"
+          formControlName="description"
+          [ngClass]="{
+            'is-invalid': isInvalid('description'),
+            'is-valid': isValid('description')
+          }"
+        ></textarea>
+        <div class="invalid-feedback">
+          {{ getError("description", "description") }}
+        </div>
+      </div>
+
+      <!-- Experience startYear -->
+      <div class="form-group my-3">
+        <label for="startYear" class="form-label fw-semibold"
+          >Experience Start Year</label
+        >
+        <input
+          type="number"
+          min="1900"
+          id="startDate"
+          class="form-control"
+          placeholder="Enter experience start year"
+          formControlName="startYear"
+          [ngClass]="{
+            'is-invalid': isInvalid('startYear'),
+            'is-valid': isValid('startYear')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("startYear", "startYear") }}
+        </div>
+      </div>
+
+      <!-- Experience endYear -->
+      <div class="form-group my-3">
+        <label for="endYear" class="form-label fw-semibold"
+          >Experience End Year</label
+        >
+        <input
+          type="number"
+          min="1900"
+          id="endYear"
+          class="form-control"
+          placeholder="Enter experience end year"
+          formControlName="endYear"
+          [ngClass]="{
+            'is-valid': isValid('endYear'),
+            'is-invalid': isInvalid('endYear')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("endYear", "end year") }}
+        </div>
+      </div>
+
+      <!-- Controllers -->
+      <div class="controllers d-flex gap-3 justify-content-end mt-4">
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="experienceForm.invalid"
+        >
+          Save
+        </button>
+        <button type="button" class="btn btn-danger" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

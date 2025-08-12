@@ -1,0 +1,25 @@
+<!-- Skills Section -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills-grid">
+      @for (skill of skillsArray; track $index) {
+      <div class="skill-category">
+        <h3><i class="fas fa-laptop-code"></i> {{ skill.title }}</h3>
+
+        @for (tech of skill.skills; track $index) {
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ tech.title }}</span>
+            <span class="skill-percentage">{{ tech.percent }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" [style.width.%]="tech.percent"></div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</section>

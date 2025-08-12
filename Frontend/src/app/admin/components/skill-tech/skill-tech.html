@@ -1,0 +1,31 @@
+<div class="shadow-sm rounded-3">
+  <form
+    class="skill-item container my-3 p-4 border rounded-3 d-flex flex-row justify-content-between align-items-center"
+  >
+    <div class="form-group my-2">
+      <label for="TechnologyName" class="mb-2">Technology Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="TechnologyName"
+        placeholder="Enter technology name"
+        required
+      />
+    </div>
+    <div class="form-group my-2">
+      <label for="skillPercent" class="mb-2">Skill Percent</label>
+      <input
+        type="number"
+        min="0"
+        max="100"
+        class="form-control"
+        id="skillPercent"
+        required
+        placeholder="99%"
+      />
+    </div>
+    <div class="controllers d-flex flex-row gap-2">
+      <button class="btn btn-outline-danger my-2">Delete</button>
+    </div>
+  </form>
+</div>

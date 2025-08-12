@@ -1,0 +1,11 @@
+<button
+  class="list-group-item d-flex justify-content-between align-items-center w-100"
+  aria-current="true"
+  (click)="onProjectClick()"
+  [class.active]="isActive"
+>
+  {{ project.title }}
+  <button class="btn btn-danger btn-sm" (click)="onDeleteClick($event)">
+    <i class="fa fa-trash"></i>
+  </button>
+</button>

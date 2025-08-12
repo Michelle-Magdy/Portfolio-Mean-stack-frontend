@@ -1,0 +1,13 @@
+<div class="hero-image">
+  <div class="profile-card">
+    <div class="profile-image">
+      @if(user) {
+      <img [src]="user.image" />
+      } @else {
+      <i class="fas fa-user"></i>
+      }
+    </div>
+    <h3>{{ user.name || "Michelle Magdy" }}</h3>
+    <p>{{ user.title || "MEAN Stack Developer" }}</p>
+  </div>
+</div>

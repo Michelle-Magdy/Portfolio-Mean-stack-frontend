@@ -1,0 +1,119 @@
+<div class="skill-item bg-light shadow-sm">
+  <div class="container p-4 border rounded-3 shadow-sm">
+    <form
+      [formGroup]="skillForm"
+      (ngSubmit)="onSave()"
+      class="needs-validation"
+      novalidate
+    >
+      <!-- Skill Name -->
+      <div class="form-group my-3">
+        <label for="title" class="form-label fw-semibold">Skill Name</label>
+        <input
+          type="text"
+          id="title"
+          class="form-control"
+          placeholder="Enter skill name"
+          formControlName="title"
+          [ngClass]="{
+            'is-valid': isValid('title'),
+            'is-invalid': isInvalid('title')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("title", "title") }}
+        </div>
+      </div>
+
+      <!-- Skill Icon -->
+      <div class="form-group my-3">
+        <label for="icon" class="form-label fw-semibold">Skill Icon</label>
+        <input
+          type="text"
+          id="icon"
+          class="form-control"
+          placeholder="Enter skill icon URL"
+          formControlName="icon"
+          [ngClass]="{
+            'is-valid': isValid('icon'),
+            'is-invalid': isInvalid('icon')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("icon", "icon") }}
+        </div>
+      </div>
+
+      <!-- Technology List -->
+      <div class="skill-tech-item-list my-3">
+        <p class="fw-bold">Technology List</p>
+        <div formArrayName="skills">
+          <div
+            *ngFor="let skill of skillsArray.controls; let i = index"
+            [formGroupName]="i"
+            class="mb-3"
+          >
+            <input
+              type="text"
+              class="form-control mb-2"
+              formControlName="title"
+              placeholder="Technology title"
+              [ngClass]="{
+                'is-valid': isValid(['skills', i, 'title']),
+                'is-invalid': isInvalid(['skills', i, 'title'])
+              }"
+            />
+            <div class="invalid-feedback">
+              {{ getError(["skills", i, "title"], "title") }}
+            </div>
+            <input
+              type="number"
+              class="form-control mb-2"
+              formControlName="percent"
+              placeholder="Percent"
+              [ngClass]="{
+                'is-valid': isValid(['skills', i, 'percent']),
+                'is-invalid': isInvalid(['skills', i, 'percent'])
+              }"
+            />
+            <div class="invalid-feedback">
+              {{ getError(["skills", i, "percent"], "percent") }}
+            </div>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              (click)="removeSkill(i)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Technology -->
+      <div class="add-tech my-3">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addSkill()"
+        >
+          Add Technology
+        </button>
+      </div>
+
+      <!-- Controllers -->
+      <div class="controllers d-flex gap-3 justify-content-end mt-4">
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="skillForm.invalid"
+        >
+          Save
+        </button>
+        <button type="button" class="btn btn-danger" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

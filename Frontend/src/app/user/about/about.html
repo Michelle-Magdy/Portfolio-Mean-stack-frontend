@@ -1,0 +1,29 @@
+<!-- About Section -->
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <app-profile-card [user]="user"></app-profile-card>
+      </div>
+      <div class="about-text">
+        <h3>Hello! I'm {{ user.name }}</h3>
+        <p>{{ user.aboutMe }}</p>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-item">
+        <span class="stat-number">15+</span>
+        <span>Projects Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">2+</span>
+        <span>Years Learning</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span>Dedication</span>
+      </div>
+    </div>
+  </div>
+</section>

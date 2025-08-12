@@ -1,0 +1,58 @@
+<h2 class="text-center py-5">Skills & Technologies</h2>
+
+<div class="container mb-4">
+  <div class="row">
+    <div
+      class="col-md-3 d-flex flex-column align-items-center justify-content-start gap-2"
+    >
+      <button class="btn btn-primary" (click)="addNewSkill()">
+        Add New Skill
+      </button>
+
+      <!-- Display selected skill title -->
+      @if(selectedSkill) {
+      <div class="alert alert-info w-100 text-center">
+        <strong>Selected:</strong> {{ selectedSkill.title }}
+      </div>
+      }
+
+      <ul class="list-group w-100">
+        @for(skill of skills; track skill._id) {
+        <app-skill-item
+          [skill]="skill"
+          [isActive]="isSkillActive(skill._id)"
+          (skillSelected)="onSkillSelected($event)"
+          (skillDeleted)="onSkillDeleted($event)"
+        >
+        </app-skill-item>
+        }
+      </ul>
+    </div>
+
+    <div class="col-md-9 my-5 align-self-start">
+      @if(selectedSkill && isFormVisible) {
+      <app-admin-skills-form
+        [skill]="selectedSkill"
+        (skillAdded)="onAddSkill($event)"
+        (formClosed)="closeForm()"
+      >
+      </app-admin-skills-form>
+      }@else if(isFormVisible) {
+      <app-admin-skills-form
+        (skillAdded)="onAddSkill($event)"
+        (formClosed)="closeForm()"
+      >
+      </app-admin-skills-form>
+      } @else {
+      <div class="text-center text-muted">
+        <h4>No skill selected</h4>
+        <p>Select a skill from the list to view/edit its details</p>
+      </div>
+      }
+
+      <div [class.active]="isSaved" class="alert alert-success my-3">
+        skill :{{ selectedSkill?.title }} Saved successfully
+      </div>
+    </div>
+  </div>
+</div>

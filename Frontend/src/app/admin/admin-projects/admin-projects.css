@@ -1,0 +1,14 @@
+h2 {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.alert-success {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.alert-success.active {
+  display: block; /* Override the "none" */
+  opacity: 1;
+}

@@ -1,0 +1,21 @@
+h2 {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.image-url {
+  overflow-wrap: break-word;
+}
+
+.text-wrap {
+  overflow-wrap: break-word; /* modern standard */
+  word-break: break-word; /* fallback */
+  min-width: 0; /* prevents flex items from overflowing */
+  white-space: normal; /* ensures wrapping */
+}
+.alert {
+  display: none;
+}
+.alert.active {
+  display: block;
+}

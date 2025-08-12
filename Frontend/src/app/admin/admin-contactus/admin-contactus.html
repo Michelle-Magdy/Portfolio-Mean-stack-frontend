@@ -1,0 +1,121 @@
+<!-- Parent container with responsive flex direction: column on small, row on medium+ -->
+<div>
+  <h2 class="text-center py-5">Contact Us</h2>
+
+  <div
+    class="alert alert-success w-75 m-auto"
+    [class.active]="isSaved"
+    role="alert"
+  >
+    contact data saved successfully!
+  </div>
+  <div
+    class="container my-5 border p-4 d-flex flex-column flex-md-row justify-content-between align-items-start gap-5 rounded-3 bg-light shadow-sm"
+  >
+    @if(user){
+    <!-- Form takes full width on small, 50% on md+ -->
+    <form
+      class="w-100 w-md-50 needs-validation"
+      [formGroup]="contactForm"
+      (ngSubmit)="onSave()"
+      novalidate
+    >
+      <div class="mb-3">
+        <label for="email-input" class="form-label">Your Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email-input"
+          placeholder="Enter your Email"
+          formControlName="email"
+          [ngClass]="{
+            'is-invalid': isInvalid('email'),
+            'is-valid': isValid('email')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("email", "email") }}
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="phone-input" class="form-label">Your Phone</label>
+        <input
+          type="text"
+          class="form-control"
+          id="phone-input"
+          placeholder="Enter your Phone"
+          formControlName="phone"
+          [ngClass]="{
+            'is-invalid': isInvalid('phone'),
+            'is-valid': isValid('phone')
+          }"
+        />
+        <div class="invalid-feedback">{{ getError("phone", "phone") }}</div>
+      </div>
+      <div class="mb-3">
+        <label for="location-input" class="form-label">Your Location</label>
+        <input
+          type="text"
+          class="form-control"
+          id="location-input"
+          placeholder="Enter your Location"
+          formControlName="location"
+          [ngClass]="{
+            'is-invalid': isInvalid('location'),
+            'is-valid': isValid('location')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("location", "location") }}
+        </div>
+      </div>
+
+      <div formGroupName="socialLinks">
+        <div class="mb-3">
+          <label for="linkedin-url" class="form-label"
+            >Your Linked-In URL</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="linkedin-url"
+            placeholder="Enter your Linked-In URL"
+            formControlName="linkedin"
+            [ngClass]="{
+              'is-invalid': isInvalid('socialLinks.linkedin'),
+              'is-valid': isValid('socialLinks.linkedin')
+            }"
+          />
+          <div class="invalid-feedback">
+            {{ getError("socialLinks.linkedin", "linkedin") }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="github-url" class="form-label"
+            >Your Github Profile URL</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="github-url"
+            placeholder="Enter your GitHub URL"
+            formControlName="github"
+            [ngClass]="{
+              'is-invalid': isInvalid('socialLinks.github'),
+              'is-valid': isValid('socialLinks.github')
+            }"
+          />
+          <div class="invalid-feedback">
+            {{ getError("socialLinks.github", "github") }}
+          </div>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Save</button>
+        <button type="reset" class="btn btn-danger">Reset</button>
+      </div>
+    </form>
+    }
+  </div>
+</div>

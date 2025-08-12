@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid nav-container">
+    <a class="navbar-brand ms-5 logo" routerLink="home">{{ user.name }}</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div
+      class="collapse navbar-collapse mr-3 container justify-content-center"
+      id="navbarSupportedContent"
+    >
+      <ul class="navbar-nav mb-2 mb-lg-0 mr-3 nav-links">
+        <li class="nav-item">
+          <a
+            class="nav-link active"
+            aria-current="page"
+            routerLink="home"
+            routerLinkActive="active"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="about-us" routerLinkActive="active"
+            >About</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="skills" routerLinkActive="active"
+            >Skills</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="projects" routerLinkActive="active"
+            >Projects</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="experience" routerLinkActive="active"
+            >Experience</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="contact-us" routerLinkActive="active"
+            >Contact us</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

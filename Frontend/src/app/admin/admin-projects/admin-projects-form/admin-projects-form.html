@@ -1,0 +1,170 @@
+<div class="skill-item bg-light shadow-sm">
+  <div class="container p-4 border rounded-3 shadow-sm">
+    <form
+      [formGroup]="projectForm"
+      (ngSubmit)="onSave()"
+      class="needs-validation"
+      novalidate
+    >
+      <!-- Project Name -->
+      <div class="form-group my-3">
+        <label for="title" class="form-label fw-semibold">Project Name</label>
+        <input
+          type="text"
+          id="title"
+          class="form-control"
+          placeholder="Enter project name"
+          formControlName="title"
+          [ngClass]="{
+            'is-invalid': isInvalid('title'),
+            'is-valid': isValid('title')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("title", "Project Name") }}
+        </div>
+      </div>
+
+      <!-- Project Image -->
+      <div class="form-group my-3">
+        <label for="icon" class="form-label fw-semibold">Project Image</label>
+        <input
+          type="text"
+          id="image"
+          class="form-control"
+          placeholder="Enter project image URL"
+          formControlName="image"
+          [ngClass]="{
+            'is-invalid': isInvalid('image'),
+            'is-valid': isValid('image')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("image", "Project Image") }}
+        </div>
+      </div>
+      <!-- Project Description -->
+      <div class="form-group my-3">
+        <label for="description" class="form-label fw-semibold"
+          >Project Description</label
+        >
+        <textarea
+          id="description"
+          class="form-control"
+          placeholder="Enter project description"
+          formControlName="description"
+          [ngClass]="{
+            'is-invalid': isInvalid('description'),
+            'is-valid': isValid('description')
+          }"
+        ></textarea>
+        <div class="invalid-feedback">
+          {{ getError("description", "Project Description") }}
+        </div>
+      </div>
+
+      <!-- Project liveDemo -->
+      <div class="form-group my-3">
+        <label for="liveDemo" class="form-label fw-semibold"
+          >Project liveDemo</label
+        >
+        <input
+          type="text"
+          id="liveDemo"
+          class="form-control"
+          placeholder="Enter project liveDemo URL"
+          formControlName="liveDemo"
+          [ngClass]="{
+            'is-invalid': isInvalid('liveDemo'),
+            'is-valid': isValid('liveDemo')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("liveDemo", "Project liveDemo") }}
+        </div>
+      </div>
+
+      <!--project github-->
+      <div class="form-group my-3">
+        <label for="github" class="form-label fw-semibold"
+          >Project GitHub</label
+        >
+        <input
+          type="text"
+          id="github"
+          class="form-control"
+          placeholder="Enter project GitHub URL"
+          formControlName="github"
+          [ngClass]="{
+            'is-invalid': isInvalid('github'),
+            'is-valid': isValid('github')
+          }"
+        />
+        <div class="invalid-feedback">
+          {{ getError("github", "Project GitHub") }}
+        </div>
+      </div>
+
+      <!-- Technology List -->
+      <div class="skill-tech-item-list my-3">
+        <p class="fw-bold">Technology List</p>
+        <div formArrayName="technologies">
+          <div
+            *ngFor="let tech of technologiesArray.controls; let i = index"
+            class="mb-3"
+          >
+            <input
+              type="text"
+              class="form-control mb-2"
+              [formControlName]="i"
+              placeholder="Technology title"
+              [ngClass]="{
+                'is-invalid':
+                  technologiesArray.controls[i].invalid &&
+                  technologiesArray.controls[i].touched,
+                'is-valid':
+                  technologiesArray.controls[i].valid &&
+                  technologiesArray.controls[i].touched
+              }"
+            />
+            <div class="invalid-feedback mb-2">
+              {{ technologiesArray.controls[i].errors?.['required'] ? 'Technology title is required' : '' }}
+            </div>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              (click)="removeTechnology(i)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Technology -->
+      <div class="add-tech my-3">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addTechnology()"
+        >
+          Add Technology
+        </button>
+      </div>
+
+      <!-- Controllers -->
+      <div class="controllers d-flex gap-3 justify-content-end mt-4">
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="projectForm.invalid"
+        >
+          Save
+        </button>
+        <button type="button" class="btn btn-danger" (click)="onCancel()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

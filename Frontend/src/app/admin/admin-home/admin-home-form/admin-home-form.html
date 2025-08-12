@@ -1,0 +1,121 @@
+<div class="overlay" (click)="closeDialog()"></div>
+
+<div
+  class="container my-5 border p-4 d-flex flex-column flex-md-row justify-content-between align-items-start gap-5 rounded-3 bg-light dialogue w-md-50 w-75"
+>
+  <!-- Form takes full width on small, 50% on md+ -->
+  <form
+    class="w-100 w-md-50 needs-validation"
+    novalidate
+    (ngSubmit)="onSave()"
+    [formGroup]="homeForm"
+  >
+    <div class="mb-3">
+      <label for="name-input" class="form-label">Your Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="name-input"
+        placeholder="Enter your Name"
+        formControlName="name"
+        required
+        [ngClass]="{
+          'is-invalid': isInvalid('name'),
+          'is-valid': isValid('name')
+        }"
+      />
+      <div class="invalid-feedback">
+        {{ getError("name", "name") }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="title-input" class="form-label">Your Title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="title-input"
+        placeholder="Enter your Title"
+        formControlName="title"
+        required
+        [ngClass]="{
+          'is-invalid': isInvalid('title'),
+          'is-valid': isValid('title')
+        }"
+      />
+      <div class="invalid-feedback">
+        {{ getError("title", "title") }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="description-input" class="form-label">Your Description</label>
+      <textarea
+        class="form-control"
+        id="description-input"
+        placeholder="Enter your Description"
+        formControlName="description"
+        rows="3"
+        [ngClass]="{
+          'is-invalid': isInvalid('description'),
+          'is-valid': isValid('description')
+        }"
+      ></textarea>
+      <div class="invalid-feedback">
+        {{ getError("description", "description") }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="aboutme-input" class="form-label">Your About Me</label>
+      <textarea
+        class="form-control"
+        id="aboutme-input"
+        placeholder="Enter your About Me"
+        formControlName="aboutMe"
+        rows="3"
+        [ngClass]="{
+          'is-invalid': isInvalid('aboutMe'),
+          'is-valid': isValid('aboutMe')
+        }"
+      ></textarea>
+      <div class="invalid-feedback">
+        {{ getError("aboutMe", "about me") }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="image-url" class="form-label">Your Image URL</label>
+      <input
+        type="url"
+        class="form-control"
+        id="image-url"
+        placeholder="Enter your Image URL"
+        formControlName="image"
+        required
+        [ngClass]="{
+          'is-invalid': isInvalid('image'),
+          'is-valid': isValid('image')
+        }"
+      />
+      <div class="invalid-feedback">
+        {{ getError("image", "image") }}
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button
+        type="submit"
+        class="btn btn-success"
+        [disabled]="!homeForm.valid"
+      >
+        Save
+      </button>
+      <button type="button" class="btn btn-danger" (click)="closeDialog()">
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <!-- Image card: responsive width and vertical margin only on small screens -->
+  <div
+    class="w-100 w-md-50 d-flex justify-content-center align-items-center mt-4 mt-md-0"
+  >
+    <app-profile-card [user]="user"></app-profile-card>
+  </div>
+</div>

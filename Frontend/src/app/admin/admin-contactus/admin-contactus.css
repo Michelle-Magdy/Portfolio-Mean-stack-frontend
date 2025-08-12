@@ -1,0 +1,10 @@
+h2 {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.alert {
+  display: none;
+  &.active {
+    display: block;
+  }
+}
